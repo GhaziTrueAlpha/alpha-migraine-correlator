@@ -1,0 +1,14 @@
+# Migraine Lens - Offline Trigger Risk Diary
+
+> Migraine sufferers are told to keep a diary but rarely get a clear signal back from weeks of notes. This offline Flutter app logs daily pain severity, sleep hours, and common triggers, then compares attack risk on trigger days against non-trigger days with a minimum-sample guard. A custom-painted risk-difference chart ranks the strongest signals, while the diary file stays on the device in a zero-plugin JSON format.
+
+**Stack:** Web/Mobile Dev - Flutter
+
+**Status:** v0.2.0 development checkpoint (2019-12-30)
+
+## Recent checkpoints
+- v0.1.0 (2019-12-24): migraine lens initialize Flutter package with no third-party plugins
+- v0.2.0 (2019-12-30): review migraine lens define diary entry model trigger catalog and JSON codec implementation notes in DEVLOG
+
+## Next milestone
+- v0.3.0: migraine lens define diary entry model trigger catalog and JSON codec
