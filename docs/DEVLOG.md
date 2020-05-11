@@ -3,3 +3,6 @@
 ## v0.2.0 — 2019-12-30
 - review migraine lens define diary entry model trigger catalog and JSON codec implementation notes in DEVLOG
 
+## v0.4.0 — 2020-05-11
+- record migraine lens add basic per-trigger attack rate comparison implementation notes in DEVLOG
+

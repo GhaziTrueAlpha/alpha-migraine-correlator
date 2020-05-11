@@ -4,11 +4,13 @@
 
 **Stack:** Web/Mobile Dev - Flutter
 
-**Status:** v0.2.0 development checkpoint (2019-12-30)
+**Status:** v0.4.0 development checkpoint (2020-05-11)
 
 ## Recent checkpoints
 - v0.1.0 (2019-12-24): migraine lens initialize Flutter package with no third-party plugins
 - v0.2.0 (2019-12-30): review migraine lens define diary entry model trigger catalog and JSON codec implementation notes in DEVLOG
+- v0.3.0 (2020-05-06): migraine lens define diary entry model trigger catalog and JSON codec
+- v0.4.0 (2020-05-11): record migraine lens add basic per-trigger attack rate comparison implementation notes in DEVLOG
 
 ## Next milestone
-- v0.3.0: migraine lens define diary entry model trigger catalog and JSON codec
+- v0.6.0: migraine lens add basic per-trigger attack rate comparison
