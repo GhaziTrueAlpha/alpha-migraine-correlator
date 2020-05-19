@@ -6,3 +6,6 @@
 ## v0.4.0 — 2020-05-11
 - record migraine lens add basic per-trigger attack rate comparison implementation notes in DEVLOG
 
+## v0.5.0 — 2020-05-19
+- outline migraine lens add basic per-trigger attack rate comparison implementation notes in DEVLOG
+
