@@ -9,3 +9,6 @@
 ## v0.5.0 — 2020-05-19
 - outline migraine lens add basic per-trigger attack rate comparison implementation notes in DEVLOG
 
+## v0.7.0 — 2021-03-03
+- record migraine lens add file-backed diary store with seeded sample days implementation notes in DEVLOG
+
