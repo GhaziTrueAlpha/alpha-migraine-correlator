@@ -4,15 +4,15 @@
 
 **Stack:** Web/Mobile Dev - Flutter
 
-**Status:** v0.7.0 development checkpoint (2021-03-03)
+**Status:** v0.10.0 development checkpoint (2022-08-09)
 
 ## Recent checkpoints
-- v0.2.0 (2019-12-30): review migraine lens define diary entry model trigger catalog and JSON codec implementation notes in DEVLOG
-- v0.3.0 (2020-05-06): migraine lens define diary entry model trigger catalog and JSON codec
-- v0.4.0 (2020-05-11): record migraine lens add basic per-trigger attack rate comparison implementation notes in DEVLOG
 - v0.5.0 (2020-05-19): outline migraine lens add basic per-trigger attack rate comparison implementation notes in DEVLOG
 - v0.6.0 (2021-02-21): migraine lens add basic per-trigger attack rate comparison
 - v0.7.0 (2021-03-03): record migraine lens add file-backed diary store with seeded sample days implementation notes in DEVLOG
+- v0.8.0 (2022-04-26): migraine lens add file-backed diary store with seeded sample days
+- v0.9.0 (2022-08-03): migraine lens add basic custom painter horizontal trigger bar chart
+- v0.10.0 (2022-08-09): polish migraine lens build initial app shell with seeded summary and diary list implementation notes in DEVLOG
 
 ## Next milestone
-- v0.8.0: migraine lens add file-backed diary store with seeded sample days
+- v0.11.0: migraine lens build initial app shell with seeded summary and diary list

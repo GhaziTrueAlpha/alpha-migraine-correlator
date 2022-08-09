@@ -12,3 +12,6 @@
 ## v0.7.0 — 2021-03-03
 - record migraine lens add file-backed diary store with seeded sample days implementation notes in DEVLOG
 
+## v0.10.0 — 2022-08-09
+- polish migraine lens build initial app shell with seeded summary and diary list implementation notes in DEVLOG
+
