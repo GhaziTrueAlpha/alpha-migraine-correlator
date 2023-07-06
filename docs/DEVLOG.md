@@ -15,3 +15,6 @@
 ## v0.10.0 — 2022-08-09
 - polish migraine lens build initial app shell with seeded summary and diary list implementation notes in DEVLOG
 
+## v0.12.0 — 2023-07-06
+- document migraine lens add entry dialog swipe delete persistence and chart section implementation notes in...
+
