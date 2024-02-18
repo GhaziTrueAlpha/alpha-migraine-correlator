@@ -18,3 +18,6 @@
 ## v0.12.0 — 2023-07-06
 - document migraine lens add entry dialog swipe delete persistence and chart section implementation notes in...
 
+## v0.14.0 — 2024-02-18
+- outline migraine lens refine chart labels percentages and empty-state handling implementation notes in DEVLOG
+
