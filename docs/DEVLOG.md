@@ -21,3 +21,6 @@
 ## v0.14.0 — 2024-02-18
 - outline migraine lens refine chart labels percentages and empty-state handling implementation notes in DEVLOG
 
+## v0.16.0 — 2026-01-14
+- expand migraine lens deepen correlation engine with reliability gates lift and top trigger implementation...
+
