@@ -24,3 +24,6 @@
 ## v0.16.0 — 2026-01-14
 - expand migraine lens deepen correlation engine with reliability gates lift and top trigger implementation...
 
+## v0.17.0 — 2026-01-25
+- capture migraine lens deepen correlation engine with reliability gates lift and top trigger implementation...
+
