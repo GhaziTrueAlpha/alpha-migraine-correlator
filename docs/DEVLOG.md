@@ -27,3 +27,6 @@
 ## v0.17.0 — 2026-01-25
 - capture migraine lens deepen correlation engine with reliability gates lift and top trigger implementation...
 
+## v0.19.0 — 2026-09-18
+- capture migraine lens add Dart tests for correlation reliability sorting and edge samples implementation...
+

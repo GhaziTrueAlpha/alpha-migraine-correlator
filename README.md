@@ -4,15 +4,15 @@
 
 **Stack:** Web/Mobile Dev - Flutter
 
-**Status:** v0.17.0 development checkpoint (2026-01-25)
+**Status:** v0.19.0 development checkpoint (2026-09-18)
 
 ## Recent checkpoints
-- v0.12.0 (2023-07-06): document migraine lens add entry dialog swipe delete persistence and chart section implementation notes in...
-- v0.13.0 (2024-02-06): migraine lens add entry dialog swipe delete persistence and chart section
 - v0.14.0 (2024-02-18): outline migraine lens refine chart labels percentages and empty-state handling implementation notes in DEVLOG
 - v0.15.0 (2026-01-12): migraine lens refine chart labels percentages and empty-state handling
 - v0.16.0 (2026-01-14): expand migraine lens deepen correlation engine with reliability gates lift and top trigger implementation...
 - v0.17.0 (2026-01-25): capture migraine lens deepen correlation engine with reliability gates lift and top trigger implementation...
+- v0.18.0 (2026-09-11): migraine lens deepen correlation engine with reliability gates lift and top trigger
+- v0.19.0 (2026-09-18): capture migraine lens add Dart tests for correlation reliability sorting and edge samples implementation...
 
 ## Next milestone
-- v0.18.0: migraine lens deepen correlation engine with reliability gates lift and top trigger
+- v0.20.0: migraine lens add Dart tests for correlation reliability sorting and edge samples
