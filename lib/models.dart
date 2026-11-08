@@ -12,6 +12,7 @@ class MigraineEntry {
   final String notes;
 
   static const int attackThreshold = 5;
+  static const int maxNotesLength = 200;
   static final RegExp _dayPattern = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 
   bool get isAttack => severity >= attackThreshold;
@@ -25,14 +26,14 @@ class MigraineEntry {
 
   Map<String, dynamic> toJson() => {
         'date': date,
-        'severity': severity,
-        'sleepHours': sleepHours,
-        'triggers': triggers.toList()..sort(),
-        'notes': notes,
+        'severity': severity.clamp(0, 10),
+        'sleepHours': double.parse(sleepHours.clamp(0.0, 16.0).toStringAsFixed(2)),
+        'triggers': triggers.where(triggerCatalog.contains).toSet().toList()..sort(),
+        'notes': notes.length > maxNotesLength ? notes.substring(0, maxNotesLength) : notes,
       };
 
   factory MigraineEntry.fromJson(Map<String, dynamic> json) {
-    final rawDate = json['date'] is String ? json['date'] as String : '';
+    final rawDate = json['date'] is String ? (json['date'] as String).trim() : '';
     final rawSeverity = json['severity'];
     final rawSleep = json['sleepHours'];
     final rawNotes = json['notes'] is String ? (json['notes'] as String).trim() : '';
@@ -43,12 +44,14 @@ class MigraineEntry {
         if (item is String && triggerCatalog.contains(item)) triggers.add(item);
       }
     }
+    final severity = rawSeverity is num ? rawSeverity.round().clamp(0, 10).toInt() : 0;
+    final sleep = rawSleep is num ? rawSleep.toDouble().clamp(0.0, 16.0).toDouble() : 7.0;
     return MigraineEntry(
-      date: rawDate.trim(),
-      severity: rawSeverity is num ? rawSeverity.round().clamp(0, 10).toInt() : 0,
-      sleepHours: rawSleep is num ? rawSleep.toDouble().clamp(0.0, 16.0).toDouble() : 7.0,
+      date: validDate(rawDate) ? rawDate : '',
+      severity: severity,
+      sleepHours: sleep.isNaN ? 7.0 : sleep,
       triggers: triggers,
-      notes: rawNotes,
+      notes: rawNotes.length > maxNotesLength ? rawNotes.substring(0, maxNotesLength) : rawNotes,
     );
   }
 

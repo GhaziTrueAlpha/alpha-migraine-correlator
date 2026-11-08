@@ -11,18 +11,28 @@ class DiaryStore {
     try {
       final file = File(path);
       if (!await file.exists()) return seedEntries();
-      final decoded = jsonDecode(await file.readAsString());
+      final raw = await file.readAsString();
+      if (raw.trim().isEmpty) return [];
+      final decoded = jsonDecode(raw);
       if (decoded is! List) return [];
-      return decoded.whereType<Map>().map((m) => MigraineEntry.fromJson(Map<String, dynamic>.from(m))).where((e) => e.hasValidDate).toList();
+      final entries = decoded
+          .whereType<Map>()
+          .map((m) => MigraineEntry.fromJson(Map<String, dynamic>.from(m)))
+          .where((e) => e.hasValidDate)
+          .toList()
+        ..sort((a, b) => a.date.compareTo(b.date));
+      return entries;
     } catch (_) {
       return [];
     }
   }
 
   Future<void> save(List<MigraineEntry> entries) async {
+    final clean = entries.where((e) => e.hasValidDate).map((e) => MigraineEntry.fromJson(e.toJson())).toList()
+      ..sort((a, b) => a.date.compareTo(b.date));
     final file = File(path);
     if (!await file.parent.exists()) await file.parent.create(recursive: true);
-    await file.writeAsString(MigraineEntry.encodeList(entries), flush: true);
+    await file.writeAsString(MigraineEntry.encodeList(clean), flush: true);
   }
 }
 
