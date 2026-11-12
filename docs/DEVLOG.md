@@ -30,3 +30,6 @@
 ## v0.19.0 — 2026-09-18
 - capture migraine lens add Dart tests for correlation reliability sorting and edge samples implementation...
 
+## v0.22.0 — 2026-11-12
+- outline migraine lens finalize diary screen with top signal card stats and reliable messaging...
+
