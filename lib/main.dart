@@ -73,34 +73,65 @@ class _DiaryPageState extends State<DiaryPage> {
     await _persist();
   }
 
+  Widget _statChip(String label, String value) => Chip(label: Text(label + ': ' + value));
+
   @override
   Widget build(BuildContext context) {
     final insights = analyzeTriggers(_entries);
+    final top = topTrigger(_entries);
     final attacks = _entries.where((e) => e.isAttack).length;
-    final reliable = insights.where((i) => i.reliable).toList();
-    final top = reliable.isEmpty ? null : reliable.first;
+    final average = averageSeverity(_entries);
     return Scaffold(
       appBar: AppBar(title: const Text('Migraine Lens')),
       floatingActionButton: FloatingActionButton.extended(onPressed: _openAdd, icon: const Icon(Icons.edit_calendar), label: const Text('Log day')),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 96), children: [
-              Text('Days ' + _entries.length.toString() + '  |  Attack days ' + attacks.toString()),
+              Wrap(spacing: 8, runSpacing: 8, children: [
+                _statChip('Days', _entries.length.toString()),
+                _statChip('Attack days', attacks.toString()),
+                _statChip('Avg severity', average.toStringAsFixed(1)),
+              ]),
+              const SizedBox(height: 12),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(top == null ? 'No reliable trigger signal yet' : 'Strongest signal: ' + top.trigger, style: Theme.of(context).textTheme.titleMedium),
+                    const SizedBox(height: 4),
+                    Text(top == null
+                        ? 'Keep logging days with and without each trigger. A trigger needs at least two exposed and two unexposed days before it is ranked as reliable.'
+                        : 'Attack risk ' + (top.riskWith * 100).round().toString() + '% with trigger vs ' + (top.riskWithout * 100).round().toString() + '% without, across ' + top.exposedDays.toString() + ' exposed days.'),
+                  ]),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Text('Trigger risk difference', style: Theme.of(context).textTheme.titleSmall),
               const SizedBox(height: 8),
-              Text(top == null ? 'No reliable trigger signal yet' : 'Strongest signal: ' + top.trigger + ' (' + (top.riskDelta * 100).round().toString() + '% risk gap)'),
-              const SizedBox(height: 12),
               TriggerBarChart(insights: insights),
+              const SizedBox(height: 4),
+              const Text('* fewer than two exposed or unexposed days; dimmed bars are not reliable.', style: TextStyle(fontSize: 11, color: Color(0xFF78909C))),
               const SizedBox(height: 12),
-              ..._entries.reversed.map((e) => Dismissible(
-                    key: ObjectKey(e),
-                    direction: DismissDirection.endToStart,
-                    background: Container(color: Colors.red.shade50, alignment: Alignment.centerRight, padding: const EdgeInsets.only(right: 16), child: const Icon(Icons.delete_outline)),
-                    onDismissed: (_) {
-                      setState(() => _entries.remove(e));
-                      _persist();
-                    },
-                    child: ListTile(contentPadding: EdgeInsets.zero, title: Text(e.date + '  -  severity ' + e.severity.toString() + '/10'), subtitle: Text(e.triggers.isEmpty ? 'No triggers tagged' : e.triggers.join(', ')), trailing: Icon(e.isAttack ? Icons.warning_amber_rounded : Icons.check_circle_outline, color: e.isAttack ? Colors.deepOrange : Colors.green)),
-                  )),
+              Text('Diary', style: Theme.of(context).textTheme.titleSmall),
+              const SizedBox(height: 4),
+              if (_entries.isEmpty)
+                const Padding(padding: EdgeInsets.symmetric(vertical: 24), child: Text('No entries yet. Log today to start finding patterns.'))
+              else
+                ..._entries.reversed.map((e) => Dismissible(
+                      key: ObjectKey(e),
+                      direction: DismissDirection.endToStart,
+                      background: Container(color: Colors.red.shade50, alignment: Alignment.centerRight, padding: const EdgeInsets.only(right: 16), child: const Icon(Icons.delete_outline)),
+                      onDismissed: (_) {
+                        setState(() => _entries.remove(e));
+                        _persist();
+                      },
+                      child: ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(e.date + '  -  severity ' + e.severity.toString() + '/10'),
+                        subtitle: Text('Sleep ' + e.sleepHours.toStringAsFixed(1) + ' h' + (e.triggers.isEmpty ? ' - no triggers tagged' : ' - ' + e.triggers.join(', '))),
+                        trailing: Icon(e.isAttack ? Icons.warning_amber_rounded : Icons.check_circle_outline, color: e.isAttack ? Colors.deepOrange : Colors.green),
+                      ),
+                    )),
             ]),
     );
   }
@@ -155,15 +186,23 @@ class _AddEntryDialogState extends State<_AddEntryDialog> {
           Text('Sleep: ' + _sleep.toStringAsFixed(1) + ' h'),
           Slider(value: _sleep, min: 0, max: 12, divisions: 24, onChanged: (v) => setState(() => _sleep = v)),
           const SizedBox(height: 8),
-          Wrap(spacing: 6, runSpacing: 6, children: triggerCatalog.map((t) => FilterChip(label: Text(t), selected: _selected.contains(t), onSelected: (on) {
-            setState(() {
-              if (on) {
-                _selected.add(t);
-              } else {
-                _selected.remove(t);
-              }
-            });
-          })).toList()),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: triggerCatalog.map((t) => FilterChip(
+              label: Text(t),
+              selected: _selected.contains(t),
+              onSelected: (on) {
+                setState(() {
+                  if (on) {
+                    _selected.add(t);
+                  } else {
+                    _selected.remove(t);
+                  }
+                });
+              },
+            )).toList(),
+          ),
         ]),
       ),
       actions: [
